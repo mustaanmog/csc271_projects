@@ -18,6 +18,7 @@ var outingType = params.get("OutingType");
 var color = params.get("color");
 
 
+//this function was created to display the different features of the watch recommendation system
 function displayFeatures() {
     var features = [
         "Personalized Recommendations",
@@ -35,6 +36,7 @@ function displayFeatures() {
     document.getElementById("featureList").innerHTML = featureOutput;
 }
 
+//this function was created to display the recommended watch based on the user's input
 function displayRecommendation(budget, outingType, color) {
     var recommendation = "";
 
@@ -59,6 +61,7 @@ function displayRecommendation(budget, outingType, color) {
         recommendation;
 }
 
+//this function was created to calculate the market price based on the user's budget
 function calculateMarketPrice(budget) {
     return budget * 5;
 }
