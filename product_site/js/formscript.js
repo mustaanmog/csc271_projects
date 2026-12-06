@@ -2,6 +2,47 @@
 // Date: 11/22/2026
 // MatchWatch Form Script: Handles the form submission and displays the results.
 
+function WatchRecommendation(budget, outingType, color){
+    this.budget = budget;
+    this.outingType = outingType;
+    this.color = color;
+
+    this.calculateMarketPrice = function(){
+        return this.budget * 5;
+    };
+
+    this.getRecommendation = function(){
+        if (this.budget >= 200 && this.outingType === "Formal"){
+            return "Luxury Pick: Rolex Datejust - Perfect for formal occasions.";
+        }
+        else if (this.budget >= 100 && this.color === "White"){
+            return "Professional Pick: Omega Seamaster - Stylish and versatile.";
+        }
+        else if (this.budget < 100 || this.outingType === "Casual"){
+            return "Budget Pick: Seiko 5 - Great value for everyday wear.";
+        }
+        else{
+            return "Balanced Pick: Tissot PRX - A great watch for any occasion.";
+        }
+    };
+}
+
+// Object Instances
+
+var luxuryWatch = new WatchRecommendation(
+    300,
+    "Formal",
+    "Black"
+);
+
+var casualWatch = new WatchRecommendation(
+    75,
+    "Casual",
+    "Blue"
+);
+
+// Event Listeners for Form Elements
+
 //Now, I can actually implement the onEvent for the submit button and the form elements :D
 
 document.getElementById("Budget").addEventListener(
@@ -45,7 +86,9 @@ for (var i = 0; i < colors.length; i++){
     colors[i].addEventListener(
         "blur",
         function (){
-            var checkedColor = document.querySelector('input[name="color"]:checked');
+            var checkedColor =
+                document.querySelector('input[name="color"]:checked');
+
             if (!checkedColor){
                 document.getElementById("colorFeedback").textContent = "Error: You must select a color.";
             }
@@ -56,8 +99,12 @@ for (var i = 0; i < colors.length; i++){
     );
 }
 
+//Feature List functions
+
 //this function was created to display the features of the MatchWatch application
+
 function displayFeatures(){
+
     var features = [
         "Personalized Recommendations",
         "Budget Matching",
@@ -71,67 +118,81 @@ function displayFeatures(){
         featureOutput += "<li>" + features[i] + "</li>";
     }
 
-    document.getElementById("featureList").innerHTML = featureOutput;
+    document.getElementById("featureList").innerHTML =
+        featureOutput;
 }
 
-//this function was created to display the recommendation based on the user's budget, outing type, and color preference
-function displayRecommendation(budget, outingType, color) {
-    var recommendation = "";
-
-    if (budget >= 200 && outingType === "Formal") {
-        recommendation = "Luxury Pick: Rolex Datejust - Perfect for formal occasions.";
-    }
-    else if (budget >= 100 && color === "White") {
-        recommendation = "Professional Pick: Omega Seamaster - Stylish and versatile.";
-    }
-    else if (budget < 100 || outingType === "Casual") {
-        recommendation = "Budget Pick: Seiko 5 - Great value for everyday wear.";
-    }
-    else {
-        recommendation = "Balanced Pick: Tissot PRX - A great watch for any occasion.";
-    }
-
-    document.getElementById("recommendationResult").textContent = recommendation;
-}
-
-//this function was created to calculate the market price based on the user's budget
-function calculateMarketPrice(budget){
-    return budget * 5;
-}
+// Form Submission onEvent
 
 document.getElementById("watchForm").addEventListener(
     "submit",
     function (event){
         event.preventDefault();
-        document.getElementById("submitMessage").textContent = "Your responses were successfully recorded.";
-    }
-);
-
-//this function was created to handle the form submission and display the results
-document.getElementById("watchForm").addEventListener(
-    "submit",
-    function(event){
-        event.preventDefault(); 
-
-        // Instead of getting the values from URL parameters, we now get them directly from the form inputs
-        var budget = Number(document.getElementById("Budget").value);
-        var outingType = document.getElementById("OutingType").value;
-
-        var selectedColor = document.querySelector(
-            'input[name="color"]:checked'
-        );
-
-        var color = selectedColor ? selectedColor.value : "";
 
         document.getElementById("submitMessage").textContent =
             "Your responses were successfully recorded.";
+    }
+);
+
+// Main Form processing
+
+//this function was created to handle the form submission and display the results
+
+document.getElementById("watchForm").addEventListener(
+    "submit",
+    function(event){
+
+        event.preventDefault();
+
+        var budget = Number(document.getElementById("Budget").value);
+
+        var outingType = document.getElementById("OutingType").value;
+
+        var selectedColor =
+            document.querySelector(
+                'input[name="color"]:checked'
+            );
+
+        var color = selectedColor ? selectedColor.value : "";
+
+        document.getElementById("submitMessage").textContent = "Your responses were successfully recorded.";
+
+        // Creating new object instance based on User input
+
+        var userWatch =
+            new WatchRecommendation(
+                budget,
+                outingType,
+                color
+            );
+
+        // Accessing object properties and displaying them in the HTML
+
+        document.getElementById("budgetDisplay").textContent = "Your budget is $" + userWatch.budget;
 
 
-        var marketPrice = calculateMarketPrice(budget);
+        var marketPrice = userWatch.calculateMarketPrice();
 
-        document.getElementById("budgetDisplay").textContent = "Your budget is $" + budget;
         document.getElementById("priceDisplay").textContent = "Market Price: $" + marketPrice;
-        document.getElementById("messageDisplay").textContent = "A " + color + " watch recommended for " + outingType + " outings.";
+
+        document.getElementById("recommendationResult").textContent = userWatch.getRecommendation();
+
+        document.getElementById("messageDisplay").innerHTML =
+            "User Watch: " +
+            userWatch.color +
+            " watch recommended for " +
+            userWatch.outingType +
+            " outings." +
+            "<br><br>" +
+            "Example Luxury Watch: $" +
+            luxuryWatch.budget +
+            " - " +
+            luxuryWatch.getRecommendation() +
+            "<br><br>" +
+            "Example Casual Watch: $" +
+            casualWatch.budget +
+            " - " +
+            casualWatch.getRecommendation();
 
         var currentTier = 50;
         var tierOutput = "";
@@ -141,9 +202,9 @@ document.getElementById("watchForm").addEventListener(
             currentTier += currentTier * 2;
         }
 
-        document.getElementById("tierDisplay").innerHTML = tierOutput;
+        document.getElementById("tierDisplay").innerHTML =
+            tierOutput;
 
-        displayRecommendation(budget, outingType, color);
         displayFeatures();
     }
 );
