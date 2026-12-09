@@ -11,7 +11,7 @@ body {
     padding: 0;
 }
 
-    /* paragraph class specifically meant for text that is centered */
+    /* paragraph class specifically for text that is centered */
 p.center {
     text-align: center;
     color: rgb(139,64,0);
