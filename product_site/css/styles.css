@@ -5,7 +5,7 @@
 /* Styles */
 body {
     font-family: 'Times New Roman', Times, serif;
-    background-color: rgb(255,255,255);
+    background-color: lightgreen;
     color: rgb(139,64,0);
     margin: 0;
     padding: 0;
@@ -106,7 +106,7 @@ img {
 }
 
 .card {
-    background-color: rgb(178, 251, 165);
+    background-color: lightgreen;
     padding: 20px;
     margin-top: 20px;
     display: flex;
@@ -122,10 +122,10 @@ img {
         text-align: left;       
     }
 
-    .header-right > a {
-        display: block;         
+    .header-right{
+        display: flex;         
         padding: 12px 0;        
-        text-align: left;       
+        float: right;      
     }
     
     .main-col {
