@@ -106,12 +106,15 @@ img {
 }
 
 .card {
-    background-color: lightgreen;
-    padding: 20px;
-    margin-top: 20px;
+    background-color: #dff7d9;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 1000px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     display: flex;
     flex-direction: column;
-    align-items: center;   /* centers images, text, iframes */
+    align-items: center;
 }
 
 @media screen and (max-width: 600px) {
@@ -134,6 +137,7 @@ img {
     }
     
     .image-row {
+        display: flex;
         flex-direction: column; 
         gap: 10px;
     }
